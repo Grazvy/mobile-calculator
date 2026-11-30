@@ -32,6 +32,15 @@ body {
   background: var(--page);
 }
 
+/* Chromium on Android (Chrome, Brave...) can "boost" text it thinks is too small, e.g. with a
+   large system font size. It recalculates lazily, so the first screen looks right and the key
+   labels grow after the first presses, breaking the keypad. All sizes here already scale with
+   the screen width, so opt out. */
+html {
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+
 body {
   position: fixed;
   inset: 0;
@@ -54,7 +63,10 @@ body {
   padding:
     calc(env(safe-area-inset-top, 0px) + 1.6dvh)
     calc(env(safe-area-inset-right, 0px) + 1.2cqw)
-    calc(env(safe-area-inset-bottom, 0px) + 1.8dvh)
+    /* Chrome / Brave on Android (135+) draw edge-to-edge under the navigation bar, and their
+       safe-area-inset-bottom shrinks while the bottom "chin" retracts. The max inset stays at
+       the full bar height, so the lowest key row never slides under it. */
+    calc(max(env(safe-area-inset-bottom, 0px), env(safe-area-max-inset-bottom, 0px)) + 1.8dvh)
     calc(env(safe-area-inset-left, 0px) + 1.2cqw);
   background:
     radial-gradient(120% 40% at 50% 0%, rgba(255, 255, 255, 0.07), transparent 70%),

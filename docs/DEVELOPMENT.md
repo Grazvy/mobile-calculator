@@ -21,7 +21,7 @@ Either:
 
 ## Releasing an update
 
-Bump `VERSION` in [sw.js](../sw.js) (for example `fx85-v11`) whenever you change any file, or phones keep the old cached copy. If you add a new file, also add it to the `ASSETS` list in `sw.js`.
+Bump `VERSION` in [sw.js](../sw.js) (for example `fx85-v21`) whenever you change any file, or phones keep the old cached copy. If you add a new file, also add it to the `ASSETS` list in `sw.js`.
 
 The service worker serves files from its cache first. After a deploy, an installed app opens on the old build, installs the new worker in the background, and then reloads itself once into the new build (the `controllerchange` handler in [js/app.js](../js/app.js)). Builds older than `sc82-v4` lack that handler, so phones still on them need one extra restart to pick up the update.
 
